@@ -1,0 +1,50 @@
+---
+// Llamado.astro · Sección reutilizable que recibe contenido mediante props.
+interface Props {
+  titulo?: string;
+  texto?: string;
+  boton?: string;
+  enlace?: string;
+}
+
+const {
+  titulo = "Descubre la tradición del Austro",
+  texto = "Encuentra piezas únicas elaboradas por artesanos ecuatorianos y lleva un poco de nuestra cultura a tu hogar.",
+  boton = "Explorar catálogo",
+  enlace = "/productos"
+} = Astro.props;
+---
+
+<section class="seccion llamado">
+  <div class="llamado-contenido">
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <a href={enlace} class="button">{boton}</a>
+  </div>
+</section>
+
+<style>
+  .llamado {
+    background: linear-gradient(120deg, #f2dfbd, #f8eee0);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+  }
+
+  .llamado-contenido {
+    max-width: 650px;
+    margin: auto;
+  }
+
+  .llamado h2 {
+    color: #302a26;
+    font-size: 26px;
+    margin: 0 0 12px;
+  }
+
+  .llamado p {
+    color: #66594e;
+    line-height: 1.6;
+    margin: 0 0 22px;
+  }
+</style>

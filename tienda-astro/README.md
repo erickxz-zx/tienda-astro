@@ -4,7 +4,7 @@ Tienda web de artesanías del Austro ecuatoriano creada con Astro.
 
 ## Requisitos
 
-- Node.js 22.23.4 o superior (según la versión de Astro definida en el proyecto).
+- Node.js 22.23.4 o superior.
 - npm 9.6.5 o superior.
 
 ## Ejecutar en desarrollo
@@ -25,20 +25,22 @@ Tienda web de artesanías del Austro ecuatoriano creada con Astro.
 
 5. Abre la dirección local que muestra Astro, normalmente `http://localhost:4321`.
 
+## Funciones incluidas
+
+- Inicio organizado en componentes independientes: Hero, destacados, categorías, beneficios y llamado a la acción.
+- Sección de inicio con los tres productos más económicos, ordenados con `sort()`.
+- Catálogo organizado por categorías y enlaces internos mediante `crearSlug()`.
+- Barra lateral a la derecha con categorías, cantidad de productos, precio mínimo y máximo, promoción y horarios.
+- Buscador de productos y filtro por categoría.
+- Enlace «Volver arriba» al final de cada sección del catálogo.
+- Carrito con cantidades, eliminación, persistencia en `localStorage` y copia del resumen del pedido.
+- Página Nosotros.
+
+El proyecto no está conectado a una pasarela de pago ni a un número de WhatsApp.
+
 ## Generar la versión de producción
 
 ```bash
 npm run build
 npm run preview
 ```
-
-## Funciones incluidas
-
-- Página de inicio con productos destacados.
-- Catálogo en `/productos`.
-- Búsqueda por nombre, descripción o categoría.
-- Filtro por categoría.
-- Carrito con cantidades, eliminación y persistencia en `localStorage`.
-- Copia del resumen del pedido para compartirlo.
-
-El proyecto no está conectado a una pasarela de pago ni a un número de WhatsApp. Para recibir pedidos por WhatsApp, configura el número comercial antes de publicar esa integración.

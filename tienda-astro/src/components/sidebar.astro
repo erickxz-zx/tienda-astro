@@ -1,0 +1,121 @@
+---
+// Sidebar.astro · Barra lateral del catálogo (<aside>)
+// Contenido complementario: categorías, promoción y atención al cliente.
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<aside class="lateral" aria-label="Categorías y promociones">
+  <nav class="bloque" aria-label="Categorías">
+    <h2>Categorías</h2>
+    <ul>
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`#${crearSlug(cat)}`}>
+              {cat}
+              <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="bloque promo">
+    <h2>Envío gratis</h2>
+    <p>En Cuenca, por compras desde <strong>$50</strong>.</p>
+  </div>
+
+  <div class="bloque">
+    <h2>Atención</h2>
+    <p>Lunes a sábado<br />9:00 a 18:00</p>
+  </div>
+</aside>
+
+<style>
+  .lateral {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .bloque {
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+  }
+
+  .bloque h2 {
+    margin: 0 0 15px;
+    color: #302a26;
+    font-size: 18px;
+  }
+
+  .bloque p {
+    margin: 0;
+    color: #5d5149;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .bloque p + p {
+    margin-top: 8px;
+  }
+
+  .bloque ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bloque li + li {
+    margin-top: 12px;
+  }
+
+  .bloque li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #5d5149;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .bloque li a:hover {
+    color: #bd4b30;
+  }
+
+  .cuenta {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: #f7e8cb;
+    color: #a94830;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .promo {
+    background: #f2dfbd;
+  }
+
+  .promo h2,
+  .promo strong,
+  .precios strong {
+    color: #a94830;
+  }
+
+  @media (max-width: 800px) {
+    .lateral {
+      position: static;
+    }
+  }
+</style>

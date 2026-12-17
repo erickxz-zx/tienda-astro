@@ -1,0 +1,48 @@
+---
+// Categorias.astro · Accesos a las categorías del catálogo.
+import { categorias, crearSlug } from "../../data/productos.js";
+---
+
+<section class="seccion" id="categorias">
+  <h2>Explora nuestras categorías</h2>
+
+  <div class="categorias">
+    {categorias.map((categoria) => (
+      <a class="categoria" href={`/productos#${crearSlug(categoria)}`}>
+        <h3>{categoria}</h3>
+        <span>Ver productos →</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+  }
+
+  .categoria {
+    display: block;
+    background: #f2dfbd;
+    border-radius: 12px;
+    padding: 25px 18px;
+    color: #302a26;
+    transition: transform 0.2s;
+  }
+
+  .categoria:hover {
+    transform: translateY(-4px);
+  }
+
+  .categoria h3 {
+    margin: 0 0 12px;
+  }
+
+  .categoria span {
+    color: #a94830;
+    font-size: 13px;
+    font-weight: bold;
+  }
+</style>
